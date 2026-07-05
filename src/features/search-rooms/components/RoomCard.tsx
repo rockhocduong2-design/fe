@@ -10,15 +10,20 @@ interface RoomCardProps {
 export default function RoomCard({ room }: RoomCardProps) {
   return (
     <div className="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 flex flex-col md:flex-row transition hover:shadow-lg mb-6">
-      
+
       {/* Khung ảnh đại diện tạm thời (Sau này map chuỗi ảnh từ CSDL vào đây) */}
       <div className="md:w-1/3 bg-slate-100 h-48 md:h-auto flex items-center justify-center text-gray-400 font-medium border-r border-gray-100 p-4">
-        <div className="text-center">
-          <span className="block text-3xl mb-2">🏨</span>
-          <span className="text-xs text-gray-500 font-sans">{room.name}</span>
-        </div>
+        <img
+          src={room.thumbnailUrl}
+          alt={room.name}
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            // Mẹo nhỏ: Nếu link ảnh bị chết, tự động thế bằng ảnh mặc định
+            e.currentTarget.src = 'https://placehold.co/600x400?text=Chua+Co+Anh';
+          }}
+        />
       </div>
-      
+
       {/* Nội dung chi tiết phòng */}
       <div className="p-6 flex-grow flex flex-col justify-between">
         <div>
@@ -30,11 +35,11 @@ export default function RoomCard({ room }: RoomCardProps) {
               Còn {room.availableRoomsCount} phòng trống
             </span>
           </div>
-          
+
           <p className="text-gray-500 text-sm mt-2 line-clamp-2">
             {room.description}
           </p>
-          
+
           {/* Thông số kỹ thuật của phòng dựa theo JSON API */}
           <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
             <div className="flex items-center gap-1.5">
@@ -54,7 +59,7 @@ export default function RoomCard({ room }: RoomCardProps) {
           <div>
             <span className="text-xs text-gray-400 block font-medium uppercase tracking-wider">Giá một đêm</span>
             <p className="text-2xl font-black text-blue-600">
-              {room.basePrice.toLocaleString('vi-VN')}đ 
+              {room.basePrice.toLocaleString('vi-VN')}đ
               <span className="text-xs font-normal text-gray-400 ml-1">/ đêm</span>
             </p>
           </div>

@@ -1,18 +1,24 @@
 import { RoomTypeAvailability } from '../types';
+import { fetchClient } from '@/core/fetchClient';
 
 export const fetchRoomAvailability = async (params: {
     checkIn: string;
     checkOut: string;
     adults: number;
+    children?: number;
 }): Promise<RoomTypeAvailability[]> => {
-    const baseUrl = 'http://localhost:8080/api/v1/room-types/search/availability';
-    const urlWithParams = `${baseUrl}?checkIn=${params.checkIn}&checkOut=${params.checkOut}&adults=${params.adults}`;
+    const searchParams = new URLSearchParams({
+        checkIn: params.checkIn,
+        checkOut: params.checkOut,
+        adults: params.adults.toString(),
+    });
 
-    const response = await fetch(urlWithParams, {
+    if (typeof params.children === 'number') {
+        searchParams.set('children', params.children.toString());
+    }
+
+    const response = await fetchClient(`/public/room-types/search/availability?${searchParams.toString()}`, {
         method: 'GET',
-        headers: {
-            'Content-Type': 'application/json',
-        },
     });
 
     if (!response.ok) {

@@ -9,14 +9,22 @@ interface SearchBarProps {
     adults: number;
     children: number;
   }) => void;
+
+  defaultValues?: {
+    checkIn?: string;
+    checkOut?: string;
+    adults?: number;
+    children?: number;
+  };
+
 }
 
-export default function SearchBar({ onSearch }: SearchBarProps) {
-  const [checkIn, setCheckIn] = useState('');
-  const [checkOut, setCheckOut] = useState('');
+export default function SearchBar({ onSearch, defaultValues }: SearchBarProps) {
+  const [checkIn, setCheckIn] = useState(defaultValues?.checkIn || '');
+  const [checkOut, setCheckOut] = useState(defaultValues?.checkOut || '');
+  const [adults, setAdults] = useState(defaultValues?.adults || 2);
+  const [children, setChildren] = useState(defaultValues?.children || 0);
 
-  const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(0);
   const [isGuestMenuOpen, setIsGuestMenuOpen] = useState(false);
   const [error, setError] = useState('');
 
@@ -49,9 +57,9 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
     onSearch({ checkIn, checkOut, adults, children });
   };
 
-return (
+  return (
     <div className="w-full max-w-5xl mx-auto -mt-12 relative z-10 px-4">
-      <form 
+      <form
         onSubmit={handleSubmit}
         className="bg-white p-4 md:p-6 rounded-xl shadow-xl border border-gray-100 grid grid-cols-1 md:grid-cols-4 gap-4 items-end"
       >
@@ -82,7 +90,7 @@ return (
         {/* 3. Ô Chọn Số khách */}
         <div className="flex flex-col gap-1 relative" ref={guestMenuRef}>
           <label className="text-xs font-bold text-gray-800 uppercase tracking-wide">Khách</label>
-          <div 
+          <div
             onClick={() => setIsGuestMenuOpen(!isGuestMenuOpen)}
             className="w-full py-2 border-b-2 border-transparent hover:border-gray-300 text-gray-900 bg-transparent outline-none cursor-pointer flex items-center justify-between"
           >
@@ -95,15 +103,15 @@ return (
           {/* Popup chọn số lượng Khách */}
           {isGuestMenuOpen && (
             <div className="absolute top-[110%] left-0 w-80 bg-white border border-gray-200 rounded-xl shadow-2xl p-6 z-50">
-              
+
               {/* Cột Người lớn */}
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <p className="font-bold text-gray-800">Người lớn</p>
                 </div>
                 <div className="flex items-center gap-4 border border-gray-300 rounded-lg p-1">
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setAdults(Math.max(1, adults - 1))}
                     disabled={adults <= 1}
                     className="w-8 h-8 flex items-center justify-center text-xl text-blue-600 hover:bg-blue-50 rounded disabled:text-gray-300 disabled:hover:bg-transparent transition"
@@ -111,8 +119,8 @@ return (
                     −
                   </button>
                   <span className="w-4 text-center font-semibold">{adults}</span>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setAdults(adults + 1)}
                     className="w-8 h-8 flex items-center justify-center text-xl text-blue-600 hover:bg-blue-50 rounded transition"
                   >
@@ -128,8 +136,8 @@ return (
                   <p className="text-xs text-gray-500">Từ 0 - 12 tuổi</p>
                 </div>
                 <div className="flex items-center gap-4 border border-gray-300 rounded-lg p-1">
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setChildren(Math.max(0, children - 1))}
                     disabled={children <= 0}
                     className="w-8 h-8 flex items-center justify-center text-xl text-blue-600 hover:bg-blue-50 rounded disabled:text-gray-300 disabled:hover:bg-transparent transition"
@@ -137,8 +145,8 @@ return (
                     −
                   </button>
                   <span className="w-4 text-center font-semibold">{children}</span>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setChildren(children + 1)}
                     className="w-8 h-8 flex items-center justify-center text-xl text-blue-600 hover:bg-blue-50 rounded transition"
                   >

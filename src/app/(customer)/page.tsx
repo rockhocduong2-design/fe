@@ -1,5 +1,6 @@
 import React from 'react';
-import SearchSection from '@/features/search-rooms/components/SearchSection';
+import FeaturedRooms from '@/features/public-catalog/components/FeaturedRooms';
+import HomeSearchSection from '@/features/search-rooms/components/HomeSearchSection';
 
 export default function HomePage() {
   return (
@@ -17,7 +18,14 @@ export default function HomePage() {
       </div>
 
       {/* KHỐI NGHIỆP VỤ TÌM KIẾM PHÒNG */}
-      <SearchSection />
+      <div className="relative z-10 -mt-10">
+        <HomeSearchSection />
+      </div>
+
+      {/* 2. CHÈN DANH SÁCH PHÒNG NỔI BẬT VÀO DƯỚI THANH TÌM KIẾM */}
+      <div className="bg-gray-50 min-h-screen -mt-6 pt-16">
+          <FeaturedRooms />
+      </div>
     </>
   );
 }

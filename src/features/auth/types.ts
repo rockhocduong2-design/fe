@@ -1,11 +1,16 @@
-export type Role = 'ADMIN' | 'CUSTOMER' | 'RECEPTIONIST';
 
-export interface User {
-  id: number;
-  email: string;
-  firstName: string;
-  lastName: string;
-  role: Role;
+
+export interface RoleDTO {
+  slug: string;
+  name: string;
+}
+
+
+export interface MenuDTO {
+  name: string;
+  slug: string;
+  routePath: string;
+  icon: string;
 }
 
 export interface AuthResponse {
@@ -17,8 +22,22 @@ export interface AuthResponse {
   fullName: string;
   email: string;
   phone: string;
-  role?: string;
+  role?: RoleDTO;
+  roleSlug?: string;      
+  menus: MenuDTO[];
+  permissions: string[];
 }
+
+export interface StoredUserData {
+  id: number;
+  fullName: string;
+  email: string;
+  phone: string;
+  role: RoleDTO;
+  permissions: string[];
+}
+
+
 
 export interface RegisterRequest {
   firstName: string;
@@ -27,3 +46,6 @@ export interface RegisterRequest {
   password: string;
   phone: string;
 }
+
+
+

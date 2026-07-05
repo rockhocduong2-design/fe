@@ -9,4 +9,10 @@ export interface RoomTypeAvailability {
   sizeSqm: number;
   description: string;
   availableRoomsCount: number;
+
+  thumbnailUrl: string;
+  totalNights: number;
+  totalPrice: number;
+  amenities: { id: number; name: string; iconUrl: string }[];
+
 }
