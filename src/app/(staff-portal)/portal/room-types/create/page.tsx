@@ -79,7 +79,7 @@ export default function AdminRoomTypeCreatePage() {
 
       const newRoom = await createRoomTypeForAdmin(payload);
       alert('🎉 Đã thêm hạng phòng mới thành công!');
-      router.push(`/admin/room-types/${newRoom.id}`);
+      router.push(`/portal/room-types/${newRoom.id}`);
     } catch (err: any) {
       setError(err.message);
       window.scrollTo({ top: 0, behavior: 'smooth' }); // Cuộn lên đầu nếu có lỗi
@@ -95,7 +95,7 @@ export default function AdminRoomTypeCreatePage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-xl border border-gray-200 shadow-xs">
         <div className="flex items-center gap-3">
           <Link
-            href="/admin/room-types"
+            href="/portal/room-types"
             className="bg-gray-100 hover:bg-gray-200 text-gray-700 w-10 h-10 rounded-lg flex items-center justify-center font-bold transition shrink-0"
             title="Quay lại danh sách"
           >

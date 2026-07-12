@@ -21,15 +21,27 @@ export default function CustomerLayout({
           </Link>
           
           {/* Menu điều hướng bên phải */}
+          {/* Menu điều hướng bên phải */}
           <div className="hidden md:flex items-center gap-6 text-sm font-medium">
-            <Link href="/" className="hover:text-blue-400 transition text-gray-350">
+            <Link href="/" className="hover:text-blue-400 transition text-gray-300">
               Trang Chủ
             </Link>
-            <Link href="/lien-he" className="hover:text-blue-400 transition text-gray-350">
+            <Link href="/room-types" className="hover:text-blue-400 transition text-gray-300">
+              Phòng & Mức giá
+            </Link>
+            <Link href="/services" className="hover:text-blue-400 transition text-gray-300">
+              Dịch Vụ
+            </Link>
+            <Link href="/lien-he" className="hover:text-blue-400 transition text-gray-300">
               Liên Hệ
             </Link>
             
-            {/* CẶP NÚT ĐĂNG NHẬP & ĐĂNG KÝ NẰM CẠNH NHAU */}
+            {/* Nút Tra Cứu Đơn (Làm nổi bật bằng màu cam/vàng) */}
+            <Link href="/tra-cuu" className="flex items-center gap-1 text-amber-500 hover:text-amber-400 transition font-bold border-l border-slate-600 pl-6 ml-2">
+               🔍 Tra Cứu Đơn
+            </Link>
+            
+            {/* CẶP NÚT ĐĂNG NHẬP & ĐĂNG KÝ */}
             <div className="flex items-center gap-3 ml-2">
               <Link 
                 href="/login" 
@@ -44,7 +56,6 @@ export default function CustomerLayout({
                 Đăng Ký
               </Link>
             </div>
-
           </div>
         </div>
       </nav>

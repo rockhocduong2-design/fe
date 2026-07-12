@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AdminRoomTypeSummary } from '@/features/admin-catalog/types';
 import { getAllRoomTypesForAdmin, deleteRoomTypeForAdmin } from '@/features/admin-catalog/services/roomType.api';
 import Can from '@/components/ui/Can';
+import { PERMISSIONS } from '@/types/permissions';
 
 export default function AdminRoomTypesPage() {
   const [roomTypes, setRoomTypes] = useState<AdminRoomTypeSummary[]>([]);
@@ -41,7 +42,7 @@ export default function AdminRoomTypesPage() {
   const loadData = async () => {
     try {
       const data = await getAllRoomTypesForAdmin();
-      setRoomTypes(data); 
+      setRoomTypes(data);
     } catch (err) {
       console.error(err);
     }
@@ -84,8 +85,8 @@ export default function AdminRoomTypesPage() {
             <span className="absolute left-3 top-2.5 text-gray-400">🔍</span>
           </div>
 
-          <Can perform="create_room_type">
-            <Link href="/admin/room-types/create">
+          <Can perform={PERMISSIONS.ROOM_TYPE_CREATE}>
+            <Link href="/portal/room-types/create">
               <button
                 className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg text-sm transition shadow-md whitespace-nowrap cursor-pointer"
               >
@@ -183,20 +184,21 @@ export default function AdminRoomTypesPage() {
 
                     <td className="p-4 text-center whitespace-nowrap">
                       <div className="inline-flex items-center justify-center gap-1.5">
+                        <Can perform={PERMISSIONS.ROOM_TYPE_VIEW}>
+                          <Link href={`/portal/room-types/${room.id}`}>
+                            <button
+                              title="Xem chi tiết hạng phòng"
+                              className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 hover:bg-sky-100 hover:text-sky-700 transition flex items-center justify-center border border-sky-200 cursor-pointer shadow-2xs"
+                            >
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                              </svg>
+                            </button>
+                          </Link>
+                        </Can>
 
-                        <Link href={`/admin/room-types/${room.id}`}>
-                          <button
-                            title="Xem chi tiết hạng phòng"
-                            className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 hover:bg-sky-100 hover:text-sky-700 transition flex items-center justify-center border border-sky-200 cursor-pointer shadow-2xs"
-                          >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                          </button>
-                        </Link>
-
-                        <Can perform="update_room_type">
-                          <Link href={`/admin/room-types/${room.id}/edit`}>
+                        <Can perform={PERMISSIONS.ROOM_TYPE_UPDATE}>
+                          <Link href={`/portal/room-types/${room.id}/edit`}>
                             <button
                               title="Chỉnh sửa thông tin"
                               className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 hover:text-amber-700 transition flex items-center justify-center border border-amber-200 cursor-pointer shadow-2xs"
@@ -208,7 +210,7 @@ export default function AdminRoomTypesPage() {
                           </Link>
                         </Can>
 
-                        <Can perform="delete_room_type">
+                        <Can perform={PERMISSIONS.ROOM_TYPE_DELETE}>
                           <button
                             onClick={() => handleDeleteRoomType(room.id, room.name)}
                             title="Xóa hạng phòng"

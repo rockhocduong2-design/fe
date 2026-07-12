@@ -9,6 +9,7 @@ import Can from '@/components/ui/Can';
 
 import { getAllAmenities } from '@/features/admin-amenities/services/amenity.api';
 import { AmenityResponse } from '@/features/admin-amenities/types';
+import { PERMISSIONS } from '@/types/permissions';
 
 export default function AdminRoomTypeDetailPage() {
     const params = useParams();
@@ -58,7 +59,7 @@ export default function AdminRoomTypeDetailPage() {
         return (
             <div className="p-12 text-center space-y-4">
                 <p className="text-red-500 font-bold text-lg">⚠️ {error || 'Không tìm thấy dữ liệu phòng!'}</p>
-                <Link href="/admin/room-types" className="inline-block bg-slate-800 text-white px-4 py-2 rounded-lg text-sm">
+                <Link href="/portal/room-types" className="inline-block bg-slate-800 text-white px-4 py-2 rounded-lg text-sm">
                     ← Quay lại danh sách
                 </Link>
             </div>
@@ -72,7 +73,7 @@ export default function AdminRoomTypeDetailPage() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-xl border border-gray-200 shadow-xs">
                 <div className="flex items-center gap-3">
                     <Link
-                        href="/admin/room-types"
+                        href="/portal/room-types"
                         className="bg-gray-100 hover:bg-gray-200 text-gray-700 w-10 h-10 rounded-lg flex items-center justify-center font-bold transition shrink-0"
                         title="Quay lại danh sách"
                     >
@@ -91,8 +92,8 @@ export default function AdminRoomTypeDetailPage() {
 
                 {/* Nút thao tác nhanh */}
                 <div className="flex gap-2 w-full sm:w-auto justify-end">
-                    <Can perform="update_room_type">
-                        <Link href={`/admin/room-types/${room.id}/edit`}>
+                    <Can perform={PERMISSIONS.ROOM_TYPE_UPDATE}>
+                        <Link href={`/portal/room-types/${room.id}/edit`}>
                             <button
                                 className="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-lg text-sm transition shadow-xs cursor-pointer"
                             >

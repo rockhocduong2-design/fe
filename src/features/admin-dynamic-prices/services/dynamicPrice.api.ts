@@ -21,9 +21,8 @@ export const createDynamicPrice = async (data: CreateDynamicPriceRequest): Promi
     return response.text();
 };
 
-// Gọi ké API Public để lấy danh sách Loại Phòng đổ vào Form Select
 export const getRoomTypesForSelect = async (): Promise<RoomTypeOption[]> => {
-    const response = await fetchClient('/room-types', { method: 'GET' });
+    const response = await fetchClient('/admin/room-types', { method: 'GET' });
     if (!response.ok) throw new Error('Không thể tải danh sách loại phòng');
     return response.json();
 };

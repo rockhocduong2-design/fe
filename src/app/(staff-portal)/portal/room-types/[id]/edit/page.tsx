@@ -75,7 +75,7 @@ export default function AdminRoomTypeEditPage() {
             };
             await updateRoomTypeForAdmin(roomId, payload);
             alert('Cập nhật thành công!');
-            router.push(`/admin/room-types/${roomId}`);
+            router.push(`/portal/room-types/${roomId}`);
         } catch (err: any) {
             alert('Lỗi lưu: ' + err.message);
         } finally {
@@ -92,7 +92,7 @@ export default function AdminRoomTypeEditPage() {
             {/* 1. HEADER - Giữ layout giống Detail */}
             <div className="flex justify-between items-center bg-white p-6 rounded-xl border shadow-xs">
                 <div className="flex items-center gap-3">
-                    <Link href={`/admin/room-types/${roomId}`} className="bg-gray-100 p-2 rounded-lg">←</Link>
+                    <Link href={`/portal/room-types/${roomId}`} className="bg-gray-100 p-2 rounded-lg">←</Link>
                     <h1 className="text-2xl font-bold">Chỉnh sửa: {formData.name}</h1>
                 </div>
                 <button type="submit" disabled={saving} className="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-blue-700">
